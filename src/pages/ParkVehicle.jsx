@@ -7,6 +7,8 @@ import {
   getVipCount,
   getNormalCount,
   getParkingCapacity,
+  addVipQueueVehicle,
+  addNormalQueueVehicle,
 } from "../services/parkingService";
 function ParkVehicle() {
 
@@ -63,7 +65,15 @@ function ParkVehicle() {
 
     async () => {
 
-      alert("Vehicle added to VIP Queue");
+      await addVipQueueVehicle({
+
+        vehicleNumber,
+
+        hours: Number(hours),
+
+    });
+
+    alert("Vehicle Added to VIP Queue!");
 
       // Queue logic will be added here
 
@@ -71,10 +81,42 @@ function ParkVehicle() {
 
     () => {
 
-        askVipQueue(
-            vehicleNumber,
-            hours
-        );
+        alert("Parking Cancelled.");
+
+    }
+
+  );
+
+};
+
+const askNormalQueue = (
+  vehicleNumber,
+  hours
+) => {
+
+  openModal(
+
+    "Normal Queue",
+
+    "Do you want to wait in the Normal Queue?",
+
+    async () => {
+
+      await addNormalQueueVehicle({
+
+        vehicleNumber,
+
+        hours: Number(hours),
+
+      });
+
+      alert("Vehicle Added to Normal Queue!");
+
+    },
+
+    () => {
+
+      alert("Parking Cancelled.");
 
     }
 
@@ -143,18 +185,17 @@ if (parkingType === "VIP") {
       });
 
       alert("Vehicle Parked in Normal Area!");
-
       return;
     }
 
-    askVipQueue(
-        vehicleNumber,
-        hours
-    );
+    askVipQueue(vehicleNumber, hours);
 
   },
+
   () => {
-    alert("Parking Cancelled.");
+
+    askVipQueue(vehicleNumber, hours);
+
   }
 );
 
@@ -183,13 +224,14 @@ if (parkingType === "NORMAL") {
 
     }
 
-    alert("Normal Parking Full!");
+    askNormalQueue(
+        vehicleNumber,
+        hours
+    );
 
     return;
-
 }
 
-      alert("Vehicle Added Successfully!");
 
     } catch (error) {
 
